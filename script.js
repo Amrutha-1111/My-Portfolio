@@ -107,8 +107,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 // Measure targets
                 gsap.set(heroName, { autoAlpha: 1 });
-                gsap.set(line1, { autoAlpha: 0 });
-                gsap.set(line2, { autoAlpha: 0 });
+                gsap.set(line1, { autoAlpha: 0 }); // Hidden during glide
+                gsap.set(line2, { autoAlpha: 0 }); // Hidden during glide
                 
                 const targetRect = line1.getBoundingClientRect();
                 const startRect = loaderText.getBoundingClientRect();
@@ -132,18 +132,21 @@ document.addEventListener('DOMContentLoaded', () => {
                     onComplete: () => {
                         loader.remove();
                         loaderText.remove();
-                        gsap.set(line1, { autoAlpha: 1 });
-                        gsap.fromTo(line2, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8, ease: "power2.out" });
+                        gsap.set(line1, { autoAlpha: 1 }); // Snap to real layout
+                        gsap.fromTo(line2, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 1, ease: "power3.out" }); // Reveal MANEPALLI
                         runHeroAnim();
                     }
                 });
 
-                tl.to(loader, { yPercent: -100, duration: 1, ease: "expo.inOut" }, 0.1);
+                // Cinematic curtain lift
+                tl.to(loader, { yPercent: -100, duration: 1.2, ease: "expo.inOut" }, 0.1);
+                
+                // The morph: "Sit" at home page location
                 tl.to(loaderText, {
                     x: targetRect.left,
                     y: targetRect.top,
                     scale: scaleRatio,
-                    duration: 1.1,
+                    duration: 1.2,
                     ease: "expo.inOut"
                 }, 0);
             }, 600);
